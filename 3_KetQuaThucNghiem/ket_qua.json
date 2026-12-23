@@ -1,0 +1,475 @@
+{
+ "env": {
+  "python": "3.15.1",
+  "os": "Windows-10-10.0.18362-SP0",
+  "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "time": "2026-12-12 08:57:37"
+ },
+ "cases": [
+  {
+   "group": "0. Đối chứng",
+   "case": "Vé lượt xe máy hợp lệ, lấy xe sau 3 giờ (quét ảnh QR)",
+   "expected": "OK",
+   "got": "OK",
+   "pass": true,
+   "ms": 2.5749,
+   "note": "(phí 5.000đ)"
+  },
+  {
+   "group": "1. QR bị sửa",
+   "case": "Đổi biển số để lấy xe khác (giữ chữ ký cũ), quét từ ảnh",
+   "expected": "BAD_SIGNATURE",
+   "got": "BAD_SIGNATURE",
+   "pass": true,
+   "ms": 0.3088,
+   "note": ""
+  },
+  {
+   "group": "1. QR bị sửa",
+   "case": "Đổi loại xe máy -> xe đạp để trả phí rẻ hơn",
+   "expected": "BAD_SIGNATURE",
+   "got": "BAD_SIGNATURE",
+   "pass": true,
+   "ms": 0.1188,
+   "note": ""
+  },
+  {
+   "group": "1. QR bị sửa",
+   "case": "Sửa giờ vào (iat) muộn hơn để giảm phí gửi qua đêm",
+   "expected": "BAD_SIGNATURE",
+   "got": "BAD_SIGNATURE",
+   "pass": true,
+   "ms": 0.1133,
+   "note": ""
+  },
+  {
+   "group": "1. QR bị sửa",
+   "case": "Kéo dài hạn exp thêm 30 ngày",
+   "expected": "BAD_SIGNATURE",
+   "got": "BAD_SIGNATURE",
+   "pass": true,
+   "ms": 0.1511,
+   "note": ""
+  },
+  {
+   "group": "1. QR bị sửa",
+   "case": "Đổi mã vé tid (né danh sách đã dùng / thu hồi)",
+   "expected": "BAD_SIGNATURE",
+   "got": "BAD_SIGNATURE",
+   "pass": true,
+   "ms": 0.1132,
+   "note": ""
+  },
+  {
+   "group": "1. QR bị sửa",
+   "case": "Đổi vé lượt thành vé tháng (k: L -> T)",
+   "expected": "BAD_SIGNATURE",
+   "got": "BAD_SIGNATURE",
+   "pass": true,
+   "ms": 0.1084,
+   "note": ""
+  },
+  {
+   "group": "1. QR bị sửa",
+   "case": "Lật 1 bit trong chữ ký",
+   "expected": "BAD_SIGNATURE",
+   "got": "BAD_SIGNATURE",
+   "pass": true,
+   "ms": 0.1108,
+   "note": ""
+  },
+  {
+   "group": "1. QR bị sửa",
+   "case": "Cắt cụt chuỗi QR",
+   "expected": "BAD_SIGNATURE",
+   "got": "BAD_SIGNATURE",
+   "pass": true,
+   "ms": 0.0165,
+   "note": ""
+  },
+  {
+   "group": "1. QR bị sửa",
+   "case": "Chuỗi rác / sai tiền tố",
+   "expected": "BAD_FORMAT",
+   "got": "BAD_FORMAT",
+   "pass": true,
+   "ms": 0.0019,
+   "note": ""
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Lần 1: chủ xe đạp lấy xe bằng vé giấy",
+   "expected": "OK",
+   "got": "OK",
+   "pass": true,
+   "ms": 3.5509,
+   "note": "(phí 2.000đ)"
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Ảnh chụp lại vé vẫn giải mã được (đúng nội dung)",
+   "expected": "decoded",
+   "got": "decoded",
+   "pass": true,
+   "ms": 0.0,
+   "note": ""
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Lần 2: kẻ gian dùng ảnh chụp vé để lấy xe lần nữa",
+   "expected": "REPLAY",
+   "got": "REPLAY",
+   "pass": true,
+   "ms": 0.3351,
+   "note": ""
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Vé lượt đưa vào máy ở cổng vào",
+   "expected": "WRONG_GATE",
+   "got": "WRONG_GATE",
+   "pass": true,
+   "ms": 0.4609,
+   "note": ""
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Vé tháng: xuất trình phần tĩnh (không có chữ ký thiết bị)",
+   "expected": "DYNAMIC_REQUIRED",
+   "got": "DYNAMIC_REQUIRED",
+   "pass": true,
+   "ms": 0.1846,
+   "note": ""
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Vé tháng: vào bãi bằng QR động",
+   "expected": "OK",
+   "got": "OK",
+   "pass": true,
+   "ms": 3.266,
+   "note": ""
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Vé tháng: quét lại cùng khung QR ngay lập tức",
+   "expected": "REPLAY",
+   "got": "REPLAY",
+   "pass": true,
+   "ms": 0.4346,
+   "note": ""
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Vé tháng: QR mới nhưng xe đang trong bãi (cho xe thứ 2 vào)",
+   "expected": "REPLAY",
+   "got": "REPLAY",
+   "pass": true,
+   "ms": 0.3958,
+   "note": ""
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Vé tháng: ảnh chụp màn hình dùng ở cổng ra sau 60 s",
+   "expected": "STALE_QR",
+   "got": "STALE_QR",
+   "pass": true,
+   "ms": 0.2642,
+   "note": ""
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Vé tháng: kẻ gian tự ký khung mới bằng khoá điện thoại khác",
+   "expected": "BAD_HOLDER_SIG",
+   "got": "BAD_HOLDER_SIG",
+   "pass": true,
+   "ms": 0.2407,
+   "note": ""
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Vé tháng: chủ xe lấy xe bằng QR mới (cổng ra)",
+   "expected": "OK",
+   "got": "OK",
+   "pass": true,
+   "ms": 2.2775,
+   "note": ""
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Vé tháng: ra lần 2 khi xe đã ra (QR hợp lệ, mới)",
+   "expected": "REPLAY",
+   "got": "REPLAY",
+   "pass": true,
+   "ms": 0.3839,
+   "note": ""
+  },
+  {
+   "group": "2. Chụp lại dùng lại",
+   "case": "Vé tháng: hôm sau vào bãi lại bình thường",
+   "expected": "OK",
+   "got": "OK",
+   "pass": true,
+   "ms": 2.0757,
+   "note": ""
+  },
+  {
+   "group": "3. Hết hạn",
+   "case": "Vé lượt đã hết hạn từ hôm qua",
+   "expected": "EXPIRED",
+   "got": "EXPIRED",
+   "pass": true,
+   "ms": 0.1749,
+   "note": ""
+  },
+  {
+   "group": "3. Hết hạn",
+   "case": "Vé lượt bỏ quên quá 72 giờ",
+   "expected": "EXPIRED",
+   "got": "EXPIRED",
+   "pass": true,
+   "ms": 0.2315,
+   "note": ""
+  },
+  {
+   "group": "3. Hết hạn",
+   "case": "Vé tháng đã qua 30 ngày",
+   "expected": "EXPIRED",
+   "got": "EXPIRED",
+   "pass": true,
+   "ms": 0.1392,
+   "note": ""
+  },
+  {
+   "group": "3. Hết hạn",
+   "case": "Vé tháng chưa tới ngày bắt đầu (nbf)",
+   "expected": "NOT_YET_VALID",
+   "got": "NOT_YET_VALID",
+   "pass": true,
+   "ms": 0.1693,
+   "note": ""
+  },
+  {
+   "group": "4. Khoá giả",
+   "case": "Ed25519 khoá giả, kid của kẻ giả",
+   "expected": "UNKNOWN_KEY",
+   "got": "UNKNOWN_KEY",
+   "pass": true,
+   "ms": 0.047,
+   "note": ""
+  },
+  {
+   "group": "4. Khoá giả",
+   "case": "Ed25519 khoá giả, mạo danh kid của bãi xe",
+   "expected": "BAD_SIGNATURE",
+   "got": "BAD_SIGNATURE",
+   "pass": true,
+   "ms": 0.1429,
+   "note": ""
+  },
+  {
+   "group": "4. Khoá giả",
+   "case": "ECDSA P-256 khoá giả, mạo danh kid (nhầm lẫn thuật toán)",
+   "expected": "BAD_SIGNATURE",
+   "got": "BAD_SIGNATURE",
+   "pass": true,
+   "ms": 0.0308,
+   "note": ""
+  },
+  {
+   "group": "4. Khoá giả",
+   "case": "Chữ ký toàn số 0",
+   "expected": "BAD_SIGNATURE",
+   "got": "BAD_SIGNATURE",
+   "pass": true,
+   "ms": 0.1259,
+   "note": ""
+  },
+  {
+   "group": "4. Khoá giả",
+   "case": "Tự tạo vé tháng giả (ký khoá giả, mạo danh kid)",
+   "expected": "BAD_SIGNATURE",
+   "got": "BAD_SIGNATURE",
+   "pass": true,
+   "ms": 0.1334,
+   "note": ""
+  },
+  {
+   "group": "4. Khoá giả",
+   "case": "CRL giả (xoá danh sách thu hồi) ký bằng khoá giả",
+   "expected": "rejected",
+   "got": "rejected",
+   "pass": true,
+   "ms": 0.0,
+   "note": ""
+  },
+  {
+   "group": "5. Thu hồi",
+   "case": "Vé lượt đã báo mất: người nhặt được vé đem ra lấy xe",
+   "expected": "REVOKED",
+   "got": "REVOKED",
+   "pass": true,
+   "ms": 0.1236,
+   "note": ""
+  },
+  {
+   "group": "5. Thu hồi",
+   "case": "Tua lại CRL cũ (phiên bản thấp hơn)",
+   "expected": "rejected",
+   "got": "rejected",
+   "pass": true,
+   "ms": 0.0,
+   "note": ""
+  },
+  {
+   "group": "5. Thu hồi",
+   "case": "Vé vẫn bị từ chối sau khi thử tua CRL",
+   "expected": "REVOKED",
+   "got": "REVOKED",
+   "pass": true,
+   "ms": 0.1156,
+   "note": ""
+  },
+  {
+   "group": "5. Thu hồi",
+   "case": "Vé tháng đã huỷ",
+   "expected": "REVOKED",
+   "got": "REVOKED",
+   "pass": true,
+   "ms": 0.1335,
+   "note": ""
+  }
+ ],
+ "info": {
+  "token_len_static": 303,
+  "token_len_dynamic": 568
+ },
+ "bench": {
+  "Ed25519": {
+   "sign": {
+    "n": 1000,
+    "mean_ms": 0.06074349963455461,
+    "median_ms": 0.059699988923966885,
+    "p95_ms": 0.07300000288523734,
+    "p99_ms": 0.09159999899566174,
+    "min_ms": 0.05390000296756625,
+    "max_ms": 0.12599999899975955
+   },
+   "verify_no_db": {
+    "n": 2000,
+    "mean_ms": 0.1316344994411338,
+    "median_ms": 0.1290500076720491,
+    "p95_ms": 0.1466000103391707,
+    "p99_ms": 0.18500001169741154,
+    "min_ms": 0.12090001837350428,
+    "max_ms": 0.30880002304911613
+   },
+   "verify_with_antireplay": {
+    "n": 2000,
+    "mean_ms": 0.14387345069553703,
+    "median_ms": 0.14200000441633165,
+    "p95_ms": 0.1652000064495951,
+    "p99_ms": 0.19850002718158066,
+    "min_ms": 0.1154000055976212,
+    "max_ms": 0.2964000159408897
+   },
+   "reject_replay": {
+    "n": 2000,
+    "mean_ms": 0.13486975031264592,
+    "median_ms": 0.13100000796839595,
+    "p95_ms": 0.16590001177974045,
+    "p99_ms": 0.2403999969828874,
+    "min_ms": 0.1136000209953636,
+    "max_ms": 0.3561000048648566
+   },
+   "token_len": 303
+  },
+  "ES256": {
+   "sign": {
+    "n": 1000,
+    "mean_ms": 0.07031559955794364,
+    "median_ms": 0.06809999467805028,
+    "p95_ms": 0.0881000014487654,
+    "p99_ms": 0.12240000069141388,
+    "min_ms": 0.06230000872164965,
+    "max_ms": 0.2043000131379813
+   },
+   "verify_no_db": {
+    "n": 2000,
+    "mean_ms": 0.09702284974628128,
+    "median_ms": 0.09580000187270343,
+    "p95_ms": 0.12129999231547117,
+    "p99_ms": 0.15879998682066798,
+    "min_ms": 0.08289999095723033,
+    "max_ms": 0.20780001068487763
+   },
+   "verify_with_antireplay": {
+    "n": 2000,
+    "mean_ms": 0.11474779997661244,
+    "median_ms": 0.10955000470858067,
+    "p95_ms": 0.16640001558698714,
+    "p99_ms": 0.20870001753792167,
+    "min_ms": 0.09539999882690609,
+    "max_ms": 0.3260999801568687
+   },
+   "reject_replay": {
+    "n": 2000,
+    "mean_ms": 0.10414619960647542,
+    "median_ms": 0.10120001388713717,
+    "p95_ms": 0.12719997903332114,
+    "p99_ms": 0.16980001237243414,
+    "min_ms": 0.08570001227781177,
+    "max_ms": 0.26390000130049884
+   },
+   "token_len": 311
+  },
+  "ve_thang_dong": {
+   "verify_with_antireplay": {
+    "n": 2000,
+    "mean_ms": 0.37552320020040497,
+    "median_ms": 0.3503499901853502,
+    "p95_ms": 0.5271999980323017,
+    "p99_ms": 0.7594000198878348,
+    "min_ms": 0.304899993352592,
+    "max_ms": 1.2187000247649848
+   },
+   "token_len": 555
+  },
+  "qr_decode_anh_png_goc": {
+   "n": 100,
+   "mean_ms": 19.688163999526296,
+   "median_ms": 19.755050001549534,
+   "p95_ms": 20.535799994831905,
+   "p99_ms": 20.707900024717674,
+   "min_ms": 17.857099999673665,
+   "max_ms": 20.821899990551174
+  },
+  "end_to_end_anh_png_goc": {
+   "n": 100,
+   "mean_ms": 20.031890998361632,
+   "median_ms": 20.117649983149022,
+   "p95_ms": 20.86539997253567,
+   "p99_ms": 21.069999987958,
+   "min_ms": 18.438799976138398,
+   "max_ms": 21.119500015629455
+  },
+  "qr_decode_anh_chup_lai": {
+   "n": 100,
+   "mean_ms": 31.757857001502998,
+   "median_ms": 31.64614998968318,
+   "p95_ms": 32.92080000392161,
+   "p99_ms": 33.1614000024274,
+   "min_ms": 30.869700014591217,
+   "max_ms": 33.514500013552606
+  },
+  "end_to_end_anh_chup_lai": {
+   "n": 100,
+   "mean_ms": 32.06026599917095,
+   "median_ms": 31.934049984556623,
+   "p95_ms": 33.172499999636784,
+   "p99_ms": 33.458199992310256,
+   "min_ms": 31.148500012932345,
+   "max_ms": 33.87550002662465
+  }
+ }
+}

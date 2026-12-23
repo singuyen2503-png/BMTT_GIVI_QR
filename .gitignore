@@ -1,0 +1,11 @@
+data/
+results/
+__pycache__/
+*.pem
+*.db
+~$*
+Tài liệu hướng dẫn/
+Phieu_nop_do_an.docx
+*.apk
+1_BaoCao/
+5_Slide/

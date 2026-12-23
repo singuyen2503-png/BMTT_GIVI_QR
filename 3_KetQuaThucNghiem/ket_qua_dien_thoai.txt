@@ -1,0 +1,32 @@
+Thiết bị: Z2577, Android 16
+
+Ngày: 23/12/2026 23:00
+
+
+
+== Test trên máy ==
+
+com.example.givixi.DatabaseTest:...
+
+Thiết bị: nubia Z2577, Android 16 (n=500)
+
+Ký vé (Android Keystore ES256)         mean 22,723 ms | median 22,972 | p95 25,207
+
+Xác minh vé + chống dùng lại           mean 0,771 ms | median 0,647 | p95 0,980
+
+Từ chối vé dùng lại                    mean 0,876 ms | median 0,813 | p95 0,919
+
+Độ dài QR: 345 ký tự
+
+......
+
+com.example.givixi.ExampleInstrumentedTest:.
+
+
+
+Time: 13,661
+
+
+
+OK (10 tests)
+

@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "no": 1,
+      "case": "Vé thật, lấy xe lần đầu",
+      "before": "OK",
+      "after": "OK",
+      "valid_ticket": true
+    },
+    {
+      "no": 2,
+      "case": "Ảnh chụp lại vé, dùng lần hai",
+      "before": "OK",
+      "after": "REPLAY",
+      "valid_ticket": false
+    },
+    {
+      "no": 3,
+      "case": "Sửa biển số để lấy xe khác",
+      "before": "OK",
+      "after": "BAD_SIGNATURE",
+      "valid_ticket": false
+    },
+    {
+      "no": 4,
+      "case": "Sửa giờ vào để giảm phí",
+      "before": "OK",
+      "after": "BAD_SIGNATURE",
+      "valid_ticket": false
+    },
+    {
+      "no": 5,
+      "case": "Vé hết hạn, để nguyên",
+      "before": "EXPIRED",
+      "after": "EXPIRED",
+      "valid_ticket": false
+    },
+    {
+      "no": 6,
+      "case": "Vé hết hạn, sửa lại hạn dùng",
+      "before": "OK",
+      "after": "BAD_SIGNATURE",
+      "valid_ticket": false
+    },
+    {
+      "no": 7,
+      "case": "Tự tạo vé, ký bằng khoá giả",
+      "before": "OK",
+      "after": "UNKNOWN_KEY",
+      "valid_ticket": false
+    },
+    {
+      "no": 8,
+      "case": "Tự tạo vé, mạo danh mã khoá của bãi",
+      "before": "OK",
+      "after": "BAD_SIGNATURE",
+      "valid_ticket": false
+    },
+    {
+      "no": 9,
+      "case": "Vé tháng: ảnh chụp màn hình, dùng sau 60 giây",
+      "before": "OK",
+      "after": "STALE_QR",
+      "valid_ticket": false
+    },
+    {
+      "no": 10,
+      "case": "Vé đã báo mất, người nhặt được đem dùng",
+      "before": "OK",
+      "after": "REVOKED",
+      "valid_ticket": false
+    }
+  ],
+  "attacks": 9,
+  "blocked": {
+    "before": 1,
+    "after": 9
+  },
+  "timing": {
+    "before": {
+      "n": 2000,
+      "mean_ms": 0.0034716000081971288,
+      "median_ms": 0.0033000032999552786,
+      "p95_ms": 0.0035999983083456755
+    },
+    "after": {
+      "n": 2000,
+      "mean_ms": 0.11229109990745201,
+      "median_ms": 0.10960000508930534,
+      "p95_ms": 0.12679999781539664
+    },
+    "qr_chars": {
+      "before": 113,
+      "after": 311
+    }
+  }
+}
