@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vé tháng gửi xe</title>
+<style>
+  body { margin:0; font:15px/1.45 system-ui, "Segoe UI", sans-serif; background:#14213d; color:#fff; display:flex; justify-content:center; }
+  .phone { width:100%; max-width:380px; padding:24px 16px; text-align:center; }
+  .qr { background:#fff; border-radius:14px; padding:12px; display:inline-block; }
+  .qr img { width:300px; max-width:100%; display:block; image-rendering:pixelated; }
+  .bar { height:6px; background:#ffffff33; border-radius:3px; margin:14px auto; max-width:320px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:#4ade80; width:100%; }
+  .mut { opacity:.7; font-size:13px; }
+  code { font-size:11px; word-break:break-all; opacity:.6; display:block; margin-top:12px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <h2>Vé tháng gửi xe</h2><p id="info" style="font-size:20px;font-weight:700;margin:0 0 6px"></p>
+  <p class="mut">Đưa QR vào máy quét ở cổng vào/ra. QR được ký lại bằng khoá của điện thoại mỗi 15 giây, nên ảnh chụp màn hình sẽ hết tác dụng.</p>
+  <div class="qr"><img id="img" alt="QR"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div>Khung <b id="slot">-</b> · đổi sau <b id="left">-</b> s</div>
+  <code id="txt"></code>
+</div>
+<script>
+const tid = location.pathname.split('/').pop();
+let nextAt = 0, slot = null;
+async function refresh() {
+  const r = await fetch('/api/wallet/' + tid).then(r => r.json());
+  if (r.error) { document.body.innerHTML = '<p style="padding:20px">' + r.error + '</p>'; return; }
+  if (r.slot !== slot) {
+    slot = r.slot;
+    document.getElementById('img').src = 'data:image/png;base64,' + r.png;
+    document.getElementById('slot').textContent = r.slot;
+    document.getElementById('txt').textContent = r.text;
+    document.getElementById('info').textContent = r.plate + (r.owner ? ' · ' + r.owner : '');
+  }
+  nextAt = Date.now() + r.next_in * 1000;
+}
+setInterval(() => {
+  const left = Math.max(0, (nextAt - Date.now()) / 1000);
+  document.getElementById('left').textContent = left.toFixed(0);
+  document.getElementById('bar').style.width = (left / 15 * 100) + '%';
+  if (left <= 0.05) refresh();
+}, 200);
+refresh();
+</script>
+</body>
+</html>
