@@ -30,7 +30,7 @@ Tài khoản demo: `admin` / `admin123`. Đổi mật khẩu bằng biến môi 
 
 ## App Android
 
-File `givi-app.apk`, báo cáo và slide nằm trong bộ nộp, không đưa lên repo. Chép file này vào điện thoại Android 7.1 trở lên rồi mở để cài. Vào tab **Soát vé**, bấm **Chạy thử** ở mục Thử tấn công để xem các vé giả bị từ chối. Cách dùng chi tiết nằm trong `4_AppAndroid_GIVI/QR_KY_SO.md`.
+File `givi-app.apk`, báo cáo và slide nằm trong bộ nộp, không đưa lên repo. Chép file APK vào điện thoại Android 7.1 trở lên rồi mở để cài. Vào tab **Soát vé**, bấm **Chạy thử** ở mục Thử tấn công để xem các vé giả bị từ chối. Cách dùng chi tiết nằm trong `4_AppAndroid_GIVI/QR_KY_SO.md`.
 
 ## Khoá bí mật
 
