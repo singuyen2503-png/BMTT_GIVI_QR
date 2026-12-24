@@ -9,43 +9,43 @@
 
 | Nhóm | Kịch bản | Kỳ vọng | Kết quả | Đạt |
 |---|---|---|---|---|
-| 0. Đối chứng | Vé lượt xe máy hợp lệ, lấy xe sau 3 giờ (quét ảnh QR) | `OK` | `OK` (phí 5.000đ) | ✅ |
-| 1. QR bị sửa | Đổi biển số để lấy xe khác (giữ chữ ký cũ), quét từ ảnh | `BAD_SIGNATURE` | `BAD_SIGNATURE` | ✅ |
-| 1. QR bị sửa | Đổi loại xe máy -> xe đạp để trả phí rẻ hơn | `BAD_SIGNATURE` | `BAD_SIGNATURE` | ✅ |
-| 1. QR bị sửa | Sửa giờ vào (iat) muộn hơn để giảm phí gửi qua đêm | `BAD_SIGNATURE` | `BAD_SIGNATURE` | ✅ |
-| 1. QR bị sửa | Kéo dài hạn exp thêm 30 ngày | `BAD_SIGNATURE` | `BAD_SIGNATURE` | ✅ |
-| 1. QR bị sửa | Đổi mã vé tid (né danh sách đã dùng / thu hồi) | `BAD_SIGNATURE` | `BAD_SIGNATURE` | ✅ |
-| 1. QR bị sửa | Đổi vé lượt thành vé tháng (k: L -> T) | `BAD_SIGNATURE` | `BAD_SIGNATURE` | ✅ |
-| 1. QR bị sửa | Lật 1 bit trong chữ ký | `BAD_SIGNATURE` | `BAD_SIGNATURE` | ✅ |
-| 1. QR bị sửa | Cắt cụt chuỗi QR | `BAD_SIGNATURE` | `BAD_SIGNATURE` | ✅ |
-| 1. QR bị sửa | Chuỗi rác / sai tiền tố | `BAD_FORMAT` | `BAD_FORMAT` | ✅ |
-| 2. Chụp lại dùng lại | Lần 1: chủ xe đạp lấy xe bằng vé giấy | `OK` | `OK` (phí 2.000đ) | ✅ |
-| 2. Chụp lại dùng lại | Ảnh chụp lại vé vẫn giải mã được (đúng nội dung) | `decoded` | `decoded` | ✅ |
-| 2. Chụp lại dùng lại | Lần 2: kẻ gian dùng ảnh chụp vé để lấy xe lần nữa | `REPLAY` | `REPLAY` | ✅ |
-| 2. Chụp lại dùng lại | Vé lượt đưa vào máy ở cổng vào | `WRONG_GATE` | `WRONG_GATE` | ✅ |
-| 2. Chụp lại dùng lại | Vé tháng: xuất trình phần tĩnh (không có chữ ký thiết bị) | `DYNAMIC_REQUIRED` | `DYNAMIC_REQUIRED` | ✅ |
-| 2. Chụp lại dùng lại | Vé tháng: vào bãi bằng QR động | `OK` | `OK` | ✅ |
-| 2. Chụp lại dùng lại | Vé tháng: quét lại cùng khung QR ngay lập tức | `REPLAY` | `REPLAY` | ✅ |
-| 2. Chụp lại dùng lại | Vé tháng: QR mới nhưng xe đang trong bãi (cho xe thứ 2 vào) | `REPLAY` | `REPLAY` | ✅ |
-| 2. Chụp lại dùng lại | Vé tháng: ảnh chụp màn hình dùng ở cổng ra sau 60 s | `STALE_QR` | `STALE_QR` | ✅ |
-| 2. Chụp lại dùng lại | Vé tháng: kẻ gian tự ký khung mới bằng khoá điện thoại khác | `BAD_HOLDER_SIG` | `BAD_HOLDER_SIG` | ✅ |
-| 2. Chụp lại dùng lại | Vé tháng: chủ xe lấy xe bằng QR mới (cổng ra) | `OK` | `OK` | ✅ |
-| 2. Chụp lại dùng lại | Vé tháng: ra lần 2 khi xe đã ra (QR hợp lệ, mới) | `REPLAY` | `REPLAY` | ✅ |
-| 2. Chụp lại dùng lại | Vé tháng: hôm sau vào bãi lại bình thường | `OK` | `OK` | ✅ |
-| 3. Hết hạn | Vé lượt đã hết hạn từ hôm qua | `EXPIRED` | `EXPIRED` | ✅ |
-| 3. Hết hạn | Vé lượt bỏ quên quá 72 giờ | `EXPIRED` | `EXPIRED` | ✅ |
-| 3. Hết hạn | Vé tháng đã qua 30 ngày | `EXPIRED` | `EXPIRED` | ✅ |
-| 3. Hết hạn | Vé tháng chưa tới ngày bắt đầu (nbf) | `NOT_YET_VALID` | `NOT_YET_VALID` | ✅ |
-| 4. Khoá giả | Ed25519 khoá giả, kid của kẻ giả | `UNKNOWN_KEY` | `UNKNOWN_KEY` | ✅ |
-| 4. Khoá giả | Ed25519 khoá giả, mạo danh kid của bãi xe | `BAD_SIGNATURE` | `BAD_SIGNATURE` | ✅ |
-| 4. Khoá giả | ECDSA P-256 khoá giả, mạo danh kid (nhầm lẫn thuật toán) | `BAD_SIGNATURE` | `BAD_SIGNATURE` | ✅ |
-| 4. Khoá giả | Chữ ký toàn số 0 | `BAD_SIGNATURE` | `BAD_SIGNATURE` | ✅ |
-| 4. Khoá giả | Tự tạo vé tháng giả (ký khoá giả, mạo danh kid) | `BAD_SIGNATURE` | `BAD_SIGNATURE` | ✅ |
-| 4. Khoá giả | CRL giả (xoá danh sách thu hồi) ký bằng khoá giả | `rejected` | `rejected` | ✅ |
-| 5. Thu hồi | Vé lượt đã báo mất: người nhặt được vé đem ra lấy xe | `REVOKED` | `REVOKED` | ✅ |
-| 5. Thu hồi | Tua lại CRL cũ (phiên bản thấp hơn) | `rejected` | `rejected` | ✅ |
-| 5. Thu hồi | Vé vẫn bị từ chối sau khi thử tua CRL | `REVOKED` | `REVOKED` | ✅ |
-| 5. Thu hồi | Vé tháng đã huỷ | `REVOKED` | `REVOKED` | ✅ |
+| 0. Đối chứng | Vé lượt xe máy hợp lệ, lấy xe sau 3 giờ (quét ảnh QR) | `OK` | `OK` (phí 5.000đ) | Đạt |
+| 1. QR bị sửa | Đổi biển số để lấy xe khác (giữ chữ ký cũ), quét từ ảnh | `BAD_SIGNATURE` | `BAD_SIGNATURE` | Đạt |
+| 1. QR bị sửa | Đổi loại xe máy thành xe đạp để trả phí rẻ hơn | `BAD_SIGNATURE` | `BAD_SIGNATURE` | Đạt |
+| 1. QR bị sửa | Sửa giờ vào (iat) muộn hơn để giảm phí gửi qua đêm | `BAD_SIGNATURE` | `BAD_SIGNATURE` | Đạt |
+| 1. QR bị sửa | Kéo dài hạn exp thêm 30 ngày | `BAD_SIGNATURE` | `BAD_SIGNATURE` | Đạt |
+| 1. QR bị sửa | Đổi mã vé tid (né danh sách đã dùng / thu hồi) | `BAD_SIGNATURE` | `BAD_SIGNATURE` | Đạt |
+| 1. QR bị sửa | Đổi vé lượt thành vé tháng (k: L -> T) | `BAD_SIGNATURE` | `BAD_SIGNATURE` | Đạt |
+| 1. QR bị sửa | Lật 1 bit trong chữ ký | `BAD_SIGNATURE` | `BAD_SIGNATURE` | Đạt |
+| 1. QR bị sửa | Cắt cụt chuỗi QR | `BAD_SIGNATURE` | `BAD_SIGNATURE` | Đạt |
+| 1. QR bị sửa | Chuỗi rác / sai tiền tố | `BAD_FORMAT` | `BAD_FORMAT` | Đạt |
+| 2. Chụp lại dùng lại | Lần 1: chủ xe đạp lấy xe bằng vé giấy | `OK` | `OK` (phí 2.000đ) | Đạt |
+| 2. Chụp lại dùng lại | Ảnh chụp lại vé vẫn giải mã được (đúng nội dung) | `decoded` | `decoded` | Đạt |
+| 2. Chụp lại dùng lại | Lần 2: kẻ gian dùng ảnh chụp vé để lấy xe lần nữa | `REPLAY` | `REPLAY` | Đạt |
+| 2. Chụp lại dùng lại | Vé lượt đưa vào máy ở cổng vào | `WRONG_GATE` | `WRONG_GATE` | Đạt |
+| 2. Chụp lại dùng lại | Vé tháng: xuất trình phần tĩnh (không có chữ ký thiết bị) | `DYNAMIC_REQUIRED` | `DYNAMIC_REQUIRED` | Đạt |
+| 2. Chụp lại dùng lại | Vé tháng: vào bãi bằng QR động | `OK` | `OK` | Đạt |
+| 2. Chụp lại dùng lại | Vé tháng: quét lại cùng khung QR ngay lập tức | `REPLAY` | `REPLAY` | Đạt |
+| 2. Chụp lại dùng lại | Vé tháng: QR mới nhưng xe đang trong bãi (cho xe thứ 2 vào) | `REPLAY` | `REPLAY` | Đạt |
+| 2. Chụp lại dùng lại | Vé tháng: ảnh chụp màn hình dùng ở cổng ra sau 60 s | `STALE_QR` | `STALE_QR` | Đạt |
+| 2. Chụp lại dùng lại | Vé tháng: kẻ gian tự ký khung mới bằng khoá điện thoại khác | `BAD_HOLDER_SIG` | `BAD_HOLDER_SIG` | Đạt |
+| 2. Chụp lại dùng lại | Vé tháng: chủ xe lấy xe bằng QR mới (cổng ra) | `OK` | `OK` | Đạt |
+| 2. Chụp lại dùng lại | Vé tháng: ra lần 2 khi xe đã ra (QR hợp lệ, mới) | `REPLAY` | `REPLAY` | Đạt |
+| 2. Chụp lại dùng lại | Vé tháng: hôm sau vào bãi lại bình thường | `OK` | `OK` | Đạt |
+| 3. Hết hạn | Vé lượt đã hết hạn từ hôm qua | `EXPIRED` | `EXPIRED` | Đạt |
+| 3. Hết hạn | Vé lượt bỏ quên quá 72 giờ | `EXPIRED` | `EXPIRED` | Đạt |
+| 3. Hết hạn | Vé tháng đã qua 30 ngày | `EXPIRED` | `EXPIRED` | Đạt |
+| 3. Hết hạn | Vé tháng chưa tới ngày bắt đầu (nbf) | `NOT_YET_VALID` | `NOT_YET_VALID` | Đạt |
+| 4. Khoá giả | Ed25519 khoá giả, kid của kẻ giả | `UNKNOWN_KEY` | `UNKNOWN_KEY` | Đạt |
+| 4. Khoá giả | Ed25519 khoá giả, mạo danh kid của bãi xe | `BAD_SIGNATURE` | `BAD_SIGNATURE` | Đạt |
+| 4. Khoá giả | ECDSA P-256 khoá giả, mạo danh kid (nhầm lẫn thuật toán) | `BAD_SIGNATURE` | `BAD_SIGNATURE` | Đạt |
+| 4. Khoá giả | Chữ ký toàn số 0 | `BAD_SIGNATURE` | `BAD_SIGNATURE` | Đạt |
+| 4. Khoá giả | Tự tạo vé tháng giả (ký khoá giả, mạo danh kid) | `BAD_SIGNATURE` | `BAD_SIGNATURE` | Đạt |
+| 4. Khoá giả | CRL giả (xoá danh sách thu hồi) ký bằng khoá giả | `rejected` | `rejected` | Đạt |
+| 5. Thu hồi | Vé lượt đã báo mất: người nhặt được vé đem ra lấy xe | `REVOKED` | `REVOKED` | Đạt |
+| 5. Thu hồi | Tua lại CRL cũ (phiên bản thấp hơn) | `rejected` | `rejected` | Đạt |
+| 5. Thu hồi | Vé vẫn bị từ chối sau khi thử tua CRL | `REVOKED` | `REVOKED` | Đạt |
+| 5. Thu hồi | Vé tháng đã huỷ | `REVOKED` | `REVOKED` | Đạt |
 
 ## 2. Thời gian (ms, n = 2000 lần mỗi phép đo; giải mã ảnh: 100 lần)
 
@@ -65,4 +65,4 @@
 | Giải mã ảnh QR (anh_chup_lai) | 31.7579 | 31.6461 | 32.9208 | 33.1614 | 30.8697 | 33.5145 |
 | Đầu-cuối: giải mã ảnh + xác minh (anh_chup_lai) | 32.0603 | 31.9340 | 33.1725 | 33.4582 | 31.1485 | 33.8755 |
 
-Ảnh mẫu của từng kịch bản nằm trong `results/samples/`.
+Ảnh mẫu của từng kịch bản nằm trong `anh_mau/`.

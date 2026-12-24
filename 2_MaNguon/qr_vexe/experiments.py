@@ -296,7 +296,7 @@ def write_report(cases, info, bench, n):
          "| Nhóm | Kịch bản | Kỳ vọng | Kết quả | Đạt |", "|---|---|---|---|---|"]
     for c in cases:
         got = f"`{c['got']}`" + (f" {c['note']}" if c.get("note") else "")
-        L.append(f"| {c['group']} | {c['case']} | `{c['expected']}` | {got} | {'✅' if c['pass'] else '❌'} |")
+        L.append(f"| {c['group']} | {c['case']} | `{c['expected']}` | {got} | {'Đạt' if c['pass'] else 'Không đạt'} |")
     L += ["", f"## 2. Thời gian (ms, n = {n} lần mỗi phép đo; giải mã ảnh: 100 lần)", "",
           "| Phép đo | Trung bình | Trung vị | p95 | p99 | Min | Max |", "|---|---|---|---|---|---|---|"]
     labels = {"sign": "Ký vé", "verify_no_db": "Xác minh (chữ ký + hạn + CRL 1000 mục)",

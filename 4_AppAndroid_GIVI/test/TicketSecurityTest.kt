@@ -45,7 +45,7 @@ class TicketSecurityTest {
 
     private val rows = mutableListOf<String>()
     private fun expect(group: String, case: String, expected: VerifyCode, r: VerifyResult) {
-        rows += "| $group | $case | `${expected.name}` | `${r.code.name}` | ${if (r.code == expected) "✅" else "❌"} |"
+        rows += "| $group | $case | `${expected.name}` | `${r.code.name}` | ${if (r.code == expected) "Đạt" else "Không đạt"} |"
         assertEquals("$group / $case", expected, r.code)
     }
 
@@ -129,7 +129,7 @@ class TicketSecurityTest {
         }
         assertNotNull(Crl.parseAndVerify(crlJson(issuer, issuer.kid, 2), trust))
         assertNull(Crl.parseAndVerify(crlJson(fake, issuer.kid, 99), trust))
-        rows += "| 5. Thu hồi | CRL ký bằng khoá giả | `rejected` | `rejected` | ✅ |"
+        rows += "| 5. Thu hồi | CRL ký bằng khoá giả | `rejected` | `rejected` | Đạt |"
 
         val n = 2000
         val tokens = (0 until n).map { ticket() }
@@ -154,7 +154,7 @@ class TicketSecurityTest {
         }
         report.appendLine("# Thực nghiệm phía app GIVI (Kotlin, JVM ${System.getProperty("java.version")})").appendLine()
         report.appendLine("Độ dài QR vé lượt: ${t1.length} ký tự; vé tháng (QR động): ${q0.length} ký tự").appendLine()
-        report.appendLine("## Kịch bản an ninh: ${rows.count { it.contains("✅") }}/${rows.size} đạt").appendLine()
+        report.appendLine("## Kịch bản an ninh: ${rows.count { it.contains("Đạt") }}/${rows.size} đạt").appendLine()
         report.appendLine("| Nhóm | Kịch bản | Kỳ vọng | Kết quả | Đạt |").appendLine("|---|---|---|---|---|")
         rows.forEach { report.appendLine(it) }
         report.appendLine().appendLine("## Thời gian (ms, n = $n)").appendLine()
